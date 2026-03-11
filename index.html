@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>3LM3NS4J3R0</title>
+    <style>
+        /* ESTILO TIPO TERMINAL HACKER */
+        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Courier New', Courier, monospace; margin: 0; padding: 20px; }
+        .contenedor { max-width: 900px; margin: 0 auto; }
+        h1 { color: #58a6ff; text-align: center; border-bottom: 2px solid #30363d; padding-bottom: 10px; }
+        
+        /* ESTILO DEL MENÚ DE PESTAÑAS */
+        .menu-pestanas { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+        .menu-pestanas button { 
+            background-color: #21262d; color: #c9d1d9; border: 1px solid #30363d; 
+            padding: 12px 20px; cursor: pointer; border-radius: 6px; font-weight: bold; 
+            font-family: inherit; font-size: 14px; transition: 0.2s;
+        }
+        .menu-pestanas button:hover { background-color: #30363d; }
+        .menu-pestanas button.activo { background-color: #238636; color: white; border-color: #2ea043; box-shadow: 0 0 10px rgba(35, 134, 54, 0.5); }
+        
+        /* CONTENEDOR DE CADA HERRAMIENTA */
+        .herramienta { display: none; border: 1px solid #30363d; padding: 25px; border-radius: 8px; background-color: #161b22; }
+        .herramienta.activa { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* CAJA DE INSTRUCCIONES TÁCTICAS */
+        .caja-instrucciones {
+            background-color: #1c2128; border-left: 4px solid #58a6ff; padding: 15px; 
+            margin-bottom: 20px; border-radius: 0 4px 4px 0; font-size: 14px; color: #8b949e; line-height: 1.5;
+        }
+        .caja-instrucciones strong { color: #58a6ff; }
+        .caja-instrucciones span.alerta { color: #ff7b72; font-weight: bold; }
+
+        /* INPUTS Y BOTONES INTERNOS */
+        input, select, textarea { 
+            background-color: #010409; color: #39ff14; border: 1px solid #30363d; 
+            padding: 10px; border-radius: 4px; width: 100%; box-sizing: border-box; 
+            margin-top: 5px; font-family: inherit; font-size: 15px; 
+        }
+        input:focus, textarea:focus { outline: none; border-color: #58a6ff; }
+        label { font-weight: bold; color: #8b949e; display: block; margin-top: 10px; }
+        .btn-accion { 
+            margin-top: 15px; padding: 10px 20px; border: none; border-radius: 6px; 
+            cursor: pointer; font-weight: bold; font-family: inherit; color: white; 
+        }
+        .resultado-box { margin-top: 20px; background-color: #010409; padding: 15px; border-radius: 5px; border: 1px solid #30363d; color: #39ff14; white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>El Mensajero</h1>
+        
+        <div class="menu-pestanas">
+            <button id="btn-red" class="activo" onclick="abrirHerramienta('red')"> 0. Red</button>
+            <button id="btn-hashes" onclick="abrirHerramienta('hashes')"> 1. Hashes</button>
+            <button id="btn-openssl" onclick="abrirHerramienta('openssl')"> 2. Extraer</button>
+            <button id="btn-cesar" onclick="abrirHerramienta('cesar')"> 3. César</button>
+            <button id="btn-empaquetado" onclick="abrirHerramienta('empaquetado')"> 4. Entrega</button>
+        </div>
+
+        <div id="red" class="herramienta activa">
+            <h2 style="color: #00ffcc; margin-top: 0;">0. Infiltración y Extracción</h2>
+            
+            <div class="caja-instrucciones" style="border-color: #00ffcc;">
+                <strong>¿Para qué sirve?</strong> Para conectarte al servidor del profe y robarte los archivos cifrados a tu compu.
+                <br><br>
+                <strong>¿Cómo se usa?</strong><br>
+                1. Llena tu usuario y la IP que el profe escriba en el pizarrón.<br>
+                2. Pega el <strong>Comando 1</strong> en una terminal para entrar a observar.<br>
+                3. Pega el <strong>Comando 2</strong> en OTRA terminal (tu Kali local) para robarte los archivos `.cif` a tu máquina.<br>
+                4. <span style="color: #00ffcc;">El envío final de tu examen ahora se hace desde la <strong>Pestaña 4</strong>.</span>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label>👤 Tu Usuario:</label>
+                    <input type="text" id="inputUserRed" placeholder="Ej. al234513b">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label>🖥️ IP del Servidor:</label>
+                    <input type="text" id="inputIPRed" placeholder="Ej. 79.143.89.66">
+                </div>
+            </div>
+            
+            <button class="btn-accion" style="background-color: #00ffcc; color: black;" onclick="generarComandosRed()">Armar Rutas de Extracción</button>
+
+            <div id="contenedorRed" style="display: none; margin-top: 20px;">
+                <label style="color: #00ffcc;">1. Comando para entrar a ver (Usa en la Terminal 1):</label>
+                <input type="text" id="cmdSSH" readonly style="margin-bottom: 15px;">
+
+                <label style="color: #ff9800;">2. Comando para ROBAR los archivos (Usa en la Terminal 2, la tuya):</label>
+                <textarea id="cmdSCPDescarga" rows="2" readonly style="margin-bottom: 15px;"></textarea>
+            </div>
+        </div>
+
+        <div id="hashes" class="herramienta">
+            <h2 style="color: #58a6ff; margin-top: 0;">1. Buscar Archivos con Hashes</h2>
+            
+            <div class="caja-instrucciones">
+                <strong>¿Para qué sirve?</strong> Para descubrir cuál archivo es el examen, la llave y el vector, usando los códigos que el profe mandó.
+                <br><br>
+                <strong>¿Cómo se usa?</strong><br>
+                1. Pega aquí uno de los hashes del profe.<br>
+                2. Clic en el botón. Te dirá qué tipo de hash es y te dará un comando.<br>
+                3. Pega ese comando en tu terminal local. Te escupirá el nombre del archivo (ej. <i>sepultura.cif</i>). Anota ese nombre y repite.
+            </div>
+
+            <input type="text" id="inputHash" placeholder="Ej. e55e8f2389161...">
+            <button class="btn-accion" style="background-color: #1f6feb;" onclick="analizarHash()">Generar Comando Kali</button>
+
+            <div id="resultadoHash" style="display: none; margin-top: 20px;">
+                <p style="margin: 0 0 5px 0; color: #ff7b72;"><strong>Tipo detectado:</strong> <span id="tipoHash"></span></p>
+                <input type="text" id="comandoGenerado" readonly>
+            </div>
+        </div>
+
+        <div id="openssl" class="herramienta">
+            <h2 style="color: #e34c26; margin-top: 0;"> 2. Generador de Descifrado</h2>
+            
+            <div class="caja-instrucciones" style="border-color: #e34c26;">
+                <strong>¿Para qué sirve?</strong> Para romper el cifrado AES/Camellia usando la llave y el vector, y así obtener el examen en texto legible.
+                <br><br>
+                <strong>¿Cómo se usa?</strong><br>
+                1. Selecciona el candado correcto (ej. AES-192).<br>
+                2. Escribe los nombres de los 3 archivos `.cif` que descubriste en el Paso 1.<br>
+                3. Genera el Comando Maestro, pégalo en tu terminal y dale Enter. <span class="alerta">¡Listo! Se creará tu `examen.txt`</span>.
+            </div>
+            
+            <label style="color: #ffcc00;">🔐 Algoritmo de Cifrado:</label>
+            <select id="algoritmoCifrado" style="margin-bottom: 15px; border-color: #ffcc00;">
+                <option value="-aes-192-cbc" selected>AES-192-CBC (El esperado)</option>
+                <option value="-aes-256-cbc">AES-256-CBC (Más pesado)</option>
+                <option value="-aes-128-cbc">AES-128-CBC (Más ligero)</option>
+                <option value="-camellia-192-cbc">Camellia-192-CBC (La trampa japonesa)</option>
+                <option value="-camellia-256-cbc">Camellia-256-CBC</option>
+            </select>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label>📄 Archivo del Examen:</label>
+                    <input type="text" id="inputExamen" placeholder="ej. examen.cif">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label>🔑 Archivo de la Llave:</label>
+                    <input type="text" id="inputLlave" placeholder="ej. fuego.cif">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label>📍 Archivo del Vector:</label>
+                    <input type="text" id="inputVector" placeholder="ej. blackrock.cif">
+                </div>
+            </div>
+            <button class="btn-accion" style="background-color: #da3633;" onclick="generarComandoOpenSSL()">Armar Comando Maestro</button>
+
+            <div id="contenedorComandoMaestro" style="display: none; margin-top: 20px;">
+                <label style="color: #39ff14;">Comando final:</label>
+                <input type="text" id="comandoMaestro" readonly>
+            </div>
+        </div>
+
+        <div id="cesar" class="herramienta">
+            <h2 style="color: #d2a8ff; margin-top: 0;">3. Cifrador Multi-Método</h2>
+            
+            <div class="caja-instrucciones" style="border-color: #d2a8ff;">
+                <strong>¿Para qué sirve?</strong> Para traducir las preguntas del examen que están cifradas en César o Atbash.
+                <br><br>
+                <strong>¿Cómo se usa?</strong><br>
+                1. En tu terminal, abre tu examen con <code>nano examen.txt</code>.<br>
+                2. Copia una pregunta rara, pégala aquí y dale a <strong>Descifrar en masa</strong>.<br>
+                3. La página detectará la mejor coincidencia. Anota la respuesta en tu terminal y guarda el archivo con <code>Ctrl+O</code> y <code>Enter</code>.
+            </div>
+
+            <label id="etiquetaAlfabeto">Alfabeto:</label>
+            <input type="text" id="alfabeto" value="{}éÉáíóúñÑ¿ÁÍÓÚ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!#$()*+,-./:;<>?@_abcdefghijklmnopqrstuvwxyz">
+
+            <label>Mensaje:</label>
+            <textarea id="entrada" rows="3" placeholder="Pega aquí la pregunta..."></textarea>
+
+            <div style="display: flex; gap: 10px; align-items: end;">
+                <div style="flex: 2;">
+                    <label>Método:</label>
+                    <select id="metodo">
+                        <option value="cesar_94" selected>César (94 Símbolos)</option>
+                        <option value="cesar_27">César (A-Z Clásico)</option>
+                        <option value="cesar_ascii">César (Código ASCII)</option>
+                        <option value="atbash">Atbash</option>
+                    </select>
+                </div>
+                <div style="flex: 1;">
+                    <label id="etiquetaDesplazamiento">Desplazamiento:</label>
+                    <input type="number" id="desplazamiento" value="3" min="0">
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <button class="btn-accion" style="background-color: #8957e5;" onclick="procesar(true)">Cifrar</button>
+                <button class="btn-accion" style="background-color: #8957e5;" onclick="procesar(false)">Descifrar</button>
+                <button class="btn-accion" style="background-color: #d2a8ff; color: black;" onclick="descifrarEnMasa()">Descifrar en masa</button>
+                <button class="btn-accion" style="background-color: #2ea043;" onclick="copiarResultado()">Copiar</button>
+            </div>
+
+            <label>Resultado:</label>
+            <div id="salida" class="resultado-box"></div>
+        </div>
+
+        <div id="empaquetado" class="herramienta">
+            <h2 style="color: #f0883e; margin-top: 0;">4. Empaquetado y Envío Final</h2>
+            
+            <div class="caja-instrucciones" style="border-color: #f0883e;">
+                <strong>¿Para qué sirve?</strong> Para armar tu paquete final (matrícula, firma, renombrar) y <strong>enviarlo directamente al servidor del profe</strong>.
+                <br><br>
+                <strong>¿Cómo se usa?</strong><br>
+                1. Revisa que tus datos estén correctos abajo.<br>
+                2. <span class="alerta">Importante:</span> Asegúrate de haber creado tu llave con <code>openssl genrsa -out privada.pem 2048</code>.<br>
+                3. Copia el <strong>Bloque 1</strong>, pégalo en tu terminal local y dale Enter para empaquetar todo.<br>
+                4. Copia el <strong>Bloque 2</strong>, pégalo en la misma terminal para ENVIAR los archivos y salir triunfante.
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label>👤 Tu ID y Nombre:</label>
+                    <input type="text" id="inputMatricula">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label>📝 Nombre final del Examen:</label>
+                    <input type="text" id="inputNombreExamen">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label>🔏 Nombre de Firma:</label>
+                    <input type="text" id="inputNombreFirma">
+                </div>
+            </div>
+            
+            <button class="btn-accion" style="background-color: #f0883e; color: black;" onclick="generarComandosEntrega()">Generar Protocolo de Entrega</button>
+
+            <div id="contenedorComandosEntrega" style="display: none; margin-top: 20px;">
+                <label style="color: #39ff14;">BLOQUE 1: Pega esto en Kali para empaquetar:</label>
+                <textarea id="comandosEntrega" rows="6" readonly style="margin-bottom: 15px;"></textarea>
+
+                <label style="color: #e91e63;">BLOQUE 2: Comando FINAL para enviar el examen al profe:</label>
+                <input type="text" id="cmdSCPSubida" readonly>
+            </div>
+        </div>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

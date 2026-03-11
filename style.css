@@ -1,0 +1,120 @@
+/* ESTILO TIPO TERMINAL HACKER */
+body { 
+    background-color: #0d1117; 
+    color: #c9d1d9; 
+    font-family: 'Courier New', Courier, monospace; 
+    margin: 0; 
+    padding: 20px; 
+}
+
+.contenedor { 
+    max-width: 900px; 
+    margin: 0 auto; 
+}
+
+h1 { 
+    color: #58a6ff; 
+    text-align: center; 
+    border-bottom: 2px solid #30363d; 
+    padding-bottom: 10px; 
+}
+
+/* ESTILO DEL MENÚ DE PESTAÑAS */
+.menu-pestanas { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 20px; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+}
+
+.menu-pestanas button { 
+    background-color: #21262d; 
+    color: #c9d1d9; 
+    border: 1px solid #30363d; 
+    padding: 12px 20px; 
+    cursor: pointer; 
+    border-radius: 6px; 
+    font-weight: bold; 
+    font-family: inherit; 
+    font-size: 14px; 
+    transition: 0.2s;
+}
+
+.menu-pestanas button:hover { 
+    background-color: #30363d; 
+}
+
+.menu-pestanas button.activo { 
+    background-color: #238636; 
+    color: white; 
+    border-color: #2ea043; 
+    box-shadow: 0 0 10px rgba(35, 134, 54, 0.5); 
+}
+
+/* CONTENEDOR DE CADA HERRAMIENTA */
+.herramienta { 
+    display: none; 
+    border: 1px solid #30363d; 
+    padding: 25px; 
+    border-radius: 8px; 
+    background-color: #161b22; 
+}
+
+.herramienta.activa { 
+    display: block; 
+    animation: fadeIn 0.3s; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(-5px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* INPUTS Y BOTONES INTERNOS */
+input, select, textarea { 
+    background-color: #010409; 
+    color: #39ff14; 
+    border: 1px solid #30363d; 
+    padding: 10px; 
+    border-radius: 4px; 
+    width: 100%; 
+    box-sizing: border-box; 
+    margin-top: 5px; 
+    font-family: inherit; 
+    font-size: 15px; 
+}
+
+input:focus, textarea:focus { 
+    outline: none; 
+    border-color: #58a6ff; 
+}
+
+label { 
+    font-weight: bold; 
+    color: #8b949e; 
+    display: block; 
+    margin-top: 10px; 
+}
+
+.btn-accion { 
+    margin-top: 15px; 
+    padding: 10px 20px; 
+    border: none; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    font-family: inherit; 
+    color: white; 
+}
+
+.resultado-box { 
+    margin-top: 20px; 
+    background-color: #010409; 
+    padding: 15px; 
+    border-radius: 5px; 
+    border: 1px solid #30363d; 
+    color: #39ff14; 
+    white-space: pre-wrap; 
+    word-wrap: break-word; 
+}
